@@ -1,4 +1,4 @@
-# Loki VR — Open-Source Ragnarok Online VR Experience (Client, rAthena VR Host & SpacetimeDB Server)
+# Ragnarok Online VR: Project Loki VR — Open-Source Ragnarok Online VR Experience (Client, rAthena VR Host & SpacetimeDB Server)
 
 Loki VR brings **Ragnarok Online (Renewal)** into Virtual Reality (and desktop) with tabletop miniature views, first/third-person follow views, physical VR skill casting (Cast Wheel, Cast Pad, Skill Sling, Gesture Cast, Voice & Vision Aim), 3D job skill trees, Bestiary/Codex scanning & bounties, co-op **Horde Mode** (bullet-heaven survival), and shared VR presence (floating headsets, articulated hands, spatial voice chat, shared casting menus, and 3D air-pen drawings).
 
