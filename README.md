@@ -4,6 +4,16 @@ Project Loki is an Open-Source Ragnarok Online VR Experience (Client, rAthena VR
 
 Loki VR brings **Ragnarok Online (Renewal)** into Virtual Reality (and desktop) with tabletop miniature views, first/third-person follow views, physical VR skill casting (Cast Wheel, Cast Pad, Skill Sling, Gesture Cast, Voice & Vision Aim), 3D job skill trees, Bestiary/Codex scanning & bounties, co-op **Horde Mode** (bullet-heaven survival), and shared VR presence (floating headsets, articulated hands, spatial voice chat, shared casting menus, and 3D air-pen drawings).
 
+## Official Feature Trailer (with Music)
+
+[![Loki VR — Official Feature Trailer (with Music)](docs/loki_vr_trailer_poster.png)](docs/loki_vr_trailer.mp4)
+
+- **[▶ Watch / Download Full 1080p Trailer with Music (`docs/loki_vr_trailer.mp4`, 2:35)](docs/loki_vr_trailer.mp4)**
+
+![Loki VR Feature Showcase Overview](docs/loki_vr_trailer_overview.png)
+
+---
+
 This repository is **100% server-agnostic and owner-agnostic**. You can connect the Loki VR client to your own server using either of the two included server backends:
 
 1. **Option A — Modified rAthena Server (`tools/lokihost/` & `rathena-vr-kit/`)**:
@@ -18,6 +28,7 @@ This repository is **100% server-agnostic and owner-agnostic**. You can connect 
 
 | Path | Description |
 | :--- | :--- |
+| [`docs/loki_vr_trailer.mp4`](docs/loki_vr_trailer.mp4) | **Official 1080p Feature Trailer (with Music)** — Full 2m35s showcase of all VR casting methods, 3D backpack inventory, free 360° vs. grid movement, VR ergonomics, localized dialogue, rebuilt 3D map architecture & weather, 3D skill trees, physical Bestiary/Codex book, Horde Mode, two-handed world scaling, and shared multiplayer VR presence. |
 | [`LokiLauncher.exe`](LokiLauncher.exe) | **Pre-Compiled Standalone Launcher & Updater** — Ready to run out of the box (no Unity or compiling required). Detects your Ragnarok Online folder (`data.grf`), downloads/launches the VR client, and includes optional auto-update + one-click rollback. |
 | [`client/`](client/) | **Loki VR Unity Project** (Unity 2022.3.22f1, OpenXR). Full client source code. Reads maps, sprites, and audio directly from the player's own Ragnarok Online installation (`data.grf` — no proprietary Gravity assets are included in this repo). |
 | [`client/tools/launcher/`](client/tools/launcher/) | **`LokiLauncher.cs`** — Source code for `LokiLauncher.exe` (also pre-compiled at [`client/release/LokiLauncher.exe`](client/release/LokiLauncher.exe)). |

@@ -372,15 +372,8 @@ namespace Loki
             Quests.Marker += (npc, eff, col) => { W4WorldQuestMarker(npc, eff, col); if (eff != 9999) _markerCount++; }; // client wave 4 (w4world): sprite icons + minimap marks (was Entities.SetQuestMarker's text)
             Player.Changed += () =>
             {
-                Player.SetShieldFraction(Prog.ComputeShieldFraction(Player.Hp, Player.MaxHp, Player.Sp, Player.MaxSp));
                 Entities.Self?.Overhead?.SetHp(Player.MaxHp > 0 ? Player.Hp / (float)Player.MaxHp : 1f, true);
-                Entities.Self?.Overhead?.SetShield(Player.ShieldFraction);
                 Entities.Self?.Overhead?.SetSp(Player.MaxSp > 0 ? Player.Sp / (float)Player.MaxSp : 1f, true);
-            };
-            Prog.Changed += () =>
-            {
-                Player.SetShieldFraction(Prog.ComputeShieldFraction(Player.Hp, Player.MaxHp, Player.Sp, Player.MaxSp));
-                Entities.Self?.Overhead?.SetShield(Player.ShieldFraction);
             };
             Player.BaseLevelUp += lv => { Hud?.Chat.Add(Lang.F("Base level up! Now level {0}.", lv), "ffd060"); if (!CxpSuppressingLevelUpEffect) Audio.PlayWav("levelup.wav"); if (Entities.Self != null) Fx.Burst(_boot.Map.transform, Entities.Self.transform.localPosition + Vector3.up, new Color(1f, 0.9f, 0.4f), 1.8f, 40); };
             Player.Par += (v, val) => Prog.OnParChange(v, val);
@@ -844,11 +837,6 @@ namespace Loki
             int lv = Prog.CastLevel(k); // the level chosen in the skill window (Lv button), else the highest learned
             if (k.SelfCast) { Debug.Log($"[Skill] cast {k.Info.Aegis} lv {lv} on self"); W3WalkCancel("skill"); Session.UseSkill(k.Id, lv, Session.AccountId); return; }
             ArmNow(k, lv);
-            if (VR.Comfort.VisionAimSpells && VR.Comfort.CastOnTake && ReferenceEquals(_armed, k))
-            {
-                if (k.Ground) { var c = W12AimedCell(); if (c.HasValue) CastArmed(null, c); }
-                else { var u = W12AimedUnit(); if (u != null) CastArmed(u, null); }
-            }
         }
 
         private void ArmNow(Progression.SkillEntry k, int lv)
@@ -928,7 +916,7 @@ namespace Loki
         {
             if (W8HordeBlocksWorld) return; // client wave 8 (w8game): the Horde arena is shown: no click reaches the RO world (LokiGame.W8Horde.cs)
             if (Session == null || Session.State != RoSession.Stage.InGame || Player.Dead || Entities.Self == null) { if (cell.HasValue) OnCellClicked(cell.Value); return; }
-            if (_armed != null) { CastArmed(VR.Comfort.VisionAimSpells ? W12AimedUnit() : Target?.Locked?.Unit, _armed.Ground ? (VR.Comfort.VisionAimSpells ? W12AimedCell() : (cell ?? Target?.GazeCell)) : null); return; }
+            if (_armed != null) { CastArmed(Target?.Locked?.Unit, _armed.Ground ? (cell ?? Target?.GazeCell) : null); return; }
             // client wave 19 (w19small), point 39 (design note: "me looking at an NPC should not take precedence over me walking towards where I am
             // aiming"): with "Laser walking" On, the laser's ground cell wins over the look's target; the look acts only when the laser is on nothing
             if (cell.HasValue && VR.Comfort.LaserWalk) { OnCellClicked(cell.Value); return; }
@@ -941,7 +929,7 @@ namespace Loki
             if (W8HordeBlocksWorld) return; // client wave 8 (w8game): the Horde arena is shown (LokiGame.W8Horde.cs)
             if (W18TutTargetClicked(t)) return; // client wave 18 (w18tut): the tutorial's practice Poring is the client's alone: never sent (LokiGame.W18Tutorial.cs)
             if (Session == null || Session.State != RoSession.Stage.InGame || Player.Dead || Entities.Self == null) return;
-            if (_armed != null && t.Unit != null) { CastArmed(VR.Comfort.VisionAimSpells ? (W12AimedUnit() ?? t.Unit) : t.Unit, null); return; }
+            if (_armed != null && t.Unit != null) { CastArmed(t.Unit, null); return; }
             CancelPendingSkill("another target"); // (LokiGame.SkillRange.cs)
             var self = Entities.Self.Cell;
             if (t.Item != null)

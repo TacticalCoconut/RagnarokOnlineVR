@@ -241,7 +241,8 @@ namespace Loki.VR
         private Avatar Build(uint aid, string name)
         {
             var a = new Avatar { Aid = aid, Name = name ?? "", Tint = TintFor(aid) };
-            var shader = Shader.Find("Sprites/Default");
+            var shader = Shader.Find("Unlit/Color") ?? Shader.Find("Sprites/Default");
+            var beamShader = Shader.Find("Sprites/Default") ?? shader;
             a.Body = new Material(shader) { color = a.Tint, name = "presence body" };
             a.Trim = new Material(shader) { color = Color.Lerp(a.Tint, Color.black, 0.45f), name = "presence trim" };
             if (_dark == null) _dark = new Material(shader) { color = new Color(0.04f, 0.045f, 0.07f), name = "presence visor" };
@@ -271,7 +272,7 @@ namespace Loki.VR
             var bg = new GameObject($"beam:{aid}"); bg.transform.SetParent(transform, false);
             a.Beam = bg.AddComponent<LineRenderer>();
             a.Beam.useWorldSpace = true; a.Beam.positionCount = 2; a.Beam.numCapVertices = 2;
-            a.Beam.material = new Material(shader) { name = "presence beam" };
+            a.Beam.material = new Material(beamShader) { name = "presence beam" };
             a.Beam.startColor = new Color(a.Tint.r, a.Tint.g, a.Tint.b, 0.55f); a.Beam.endColor = new Color(a.Tint.r, a.Tint.g, a.Tint.b, 0.12f);
             a.Beam.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; a.Beam.receiveShadows = false;
             a.Beam.enabled = false;
